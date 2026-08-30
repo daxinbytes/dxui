@@ -1,0 +1,4 @@
+// 全量样式入口：变量 + 基础样式。
+// 各组件样式由组件自身的 index.scss 提供（经 src/index.ts 汇总进全量 CSS）。
+@use './var.scss';
+@use './base.scss';

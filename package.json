@@ -1,0 +1,98 @@
+{
+  "name": "dxui",
+  "version": "0.0.1",
+  "description": "dxui - a mobile UI component library for Vue 3",
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "keywords": [
+    "vue",
+    "vue3",
+    "mobile",
+    "ui",
+    "components",
+    "component-library"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/umd/dxui.umd.js",
+  "module": "./dist/es/index.js",
+  "types": "./dist/es/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/es/index.d.ts",
+      "import": "./dist/es/index.js",
+      "require": "./dist/umd/dxui.umd.js"
+    },
+    "./es": {
+      "types": "./dist/es/index.d.ts",
+      "import": "./dist/es/index.js"
+    },
+    "./resolvers": {
+      "types": "./dist/es/resolvers/index.d.ts",
+      "import": "./dist/es/resolvers/index.js"
+    },
+    "./es/components/*/style": "./dist/es/components/*/style/index.mjs",
+    "./es/components/*/style/index.mjs": "./dist/es/components/*/style/index.mjs",
+    "./es/components/*": {
+      "types": "./dist/es/components/*/index.d.ts",
+      "import": "./dist/es/components/*/index.js"
+    },
+    "./es/*": "./dist/es/*",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss",
+    "**/style/index.mjs"
+  ],
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "pnpm build:es && pnpm build:umd && pnpm build:styles",
+    "build:es": "vite build",
+    "build:umd": "vite build --config vite.config.umd.ts",
+    "build:styles": "node scripts/build-styles.mjs",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^20.19.43",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "@vue/test-utils": "^2.5.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-vue": "^10.10.0",
+    "jsdom": "^26.1.0",
+    "prettier": "^3.9.6",
+    "sass-embedded": "^1.103.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.68.0",
+    "vite": "^7.3.6",
+    "vite-plugin-dts": "^4.5.4",
+    "vitepress": "^1.6.4",
+    "vitest": "^3.2.7",
+    "vue": "^3.5.42",
+    "vue-tsc": "^3.3.11"
+  }
+}

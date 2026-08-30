@@ -1,0 +1,15 @@
+.dx-cell-group {
+  background: var(--dx-cell-group-background, var(--dx-bg-color));
+
+  &--inset {
+    margin: var(--dx-cell-group-inset-margin, 0 16px);
+    border-radius: var(--dx-border-radius-md);
+    overflow: hidden;
+  }
+
+  &__title {
+    padding: var(--dx-cell-group-title-padding, 16px 16px 8px);
+    font-size: var(--dx-cell-group-title-font-size, var(--dx-font-size-md));
+    color: var(--dx-cell-group-title-color, var(--dx-color-text-secondary));
+  }
+}

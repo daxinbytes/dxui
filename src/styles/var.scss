@@ -1,0 +1,30 @@
+:root {
+  // 品牌色
+  --dx-color-primary: #1989fa;
+  --dx-color-success: #07c160;
+  --dx-color-warning: #ff976a;
+  --dx-color-danger: #ee0a24;
+
+  // 文字与背景
+  --dx-color-text: #323233;
+  --dx-color-text-secondary: #969799;
+  --dx-color-border: #ebedf0;
+  --dx-bg-color: #ffffff;
+  --dx-bg-color-secondary: #f7f8fa;
+
+  // 字体
+  --dx-font-size-xs: 12px;
+  --dx-font-size-sm: 13px;
+  --dx-font-size-md: 14px;
+  --dx-font-size-lg: 16px;
+  --dx-font-family: -apple-system, blinkmacsystemfont, 'Helvetica Neue', helvetica, segoe ui, arial,
+    roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft Yahei', sans-serif;
+
+  // 圆角与边框
+  --dx-border-radius-sm: 4px;
+  --dx-border-radius-md: 8px;
+  --dx-border-radius-max: 999px;
+
+  // 动画
+  --dx-animation-duration: 0.3s;
+}
