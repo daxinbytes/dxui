@@ -66,18 +66,64 @@
 <dx-button block type="primary">块级按钮</dx-button>
 ```
 
+## 自定义颜色
+
+通过 `color` 设置自定义颜色，支持单色与渐变；配合 `plain` 变为类型色文字描边样式。
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+  <dx-button color="#7232dd">单色按钮</dx-button>
+  <dx-button color="linear-gradient(to right, #ff6034, #ee0a24)">渐变按钮</dx-button>
+  <dx-button color="#7232dd" plain>朴素按钮</dx-button>
+</div>
+
+```vue
+<dx-button color="#7232dd">单色按钮</dx-button>
+<dx-button color="linear-gradient(to right, #ff6034, #ee0a24)">渐变按钮</dx-button>
+<dx-button color="#7232dd" plain>朴素按钮</dx-button>
+```
+
+## 图标
+
+通过 `icon` 设置图标（内置图标名），`icon-position` 控制位置。
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+  <dx-button icon="plus" type="primary">新增</dx-button>
+  <dx-button icon="search" icon-position="right" plain type="primary">搜索</dx-button>
+</div>
+
+```vue
+<dx-button icon="plus" type="primary">新增</dx-button>
+<dx-button icon="search" icon-position="right" plain type="primary">搜索</dx-button>
+```
+
 ## 加载与禁用
 
-`loading` 和 `disabled` 状态下点击不会触发 `click` 事件。
+`loading` 和 `disabled` 状态下点击不会触发 `click` 事件；`loading-text` 在加载时替换文字。
 
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
   <dx-button loading type="primary">加载中</dx-button>
+  <dx-button loading loading-text="提交中..." type="primary">提交</dx-button>
   <dx-button disabled type="primary">禁用状态</dx-button>
 </div>
 
 ```vue
 <dx-button loading type="primary">加载中</dx-button>
+<dx-button loading loading-text="提交中..." type="primary">提交</dx-button>
 <dx-button disabled type="primary">禁用状态</dx-button>
+```
+
+## 渲染为链接
+
+设置 `tag="a"` 后渲染为 a 元素，配合 `url` 提供跳转地址。
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+  <dx-button tag="a" url="https://github.com/daxinbytes/dxui" plain type="primary">访问 GitHub</dx-button>
+</div>
+
+```vue
+<dx-button tag="a" url="https://github.com/daxinbytes/dxui" plain type="primary">
+  访问 GitHub
+</dx-button>
 ```
 
 ## API
@@ -88,12 +134,18 @@
 | --- | --- | --- | --- |
 | `type` | 类型，可选 `default` `primary` `success` `warning` `danger` | `ButtonType` | `default` |
 | `size` | 尺寸，可选 `large` `normal` `small` `mini` | `ButtonSize` | `normal` |
-| `native-type` | 原生 type 属性，可选 `button` `submit` `reset` | `ButtonNativeType` | `button` |
+| `native-type` | 原生 type 属性（tag 为 button 时生效），可选 `button` `submit` `reset` | `ButtonNativeType` | `button` |
+| `tag` | 渲染的元素标签，可选 `button` `a` `div` | `ButtonTag` | `button` |
+| `url` | `tag` 为 a 时的跳转地址 | `string` | - |
+| `color` | 自定义颜色，支持单色或渐变字符串 | `string` | - |
+| `icon` | 图标名（内置图标） | `string` | - |
+| `icon-position` | 图标位置，可选 `left` `right` | `ButtonIconPosition` | `left` |
 | `plain` | 朴素按钮 | `boolean` | `false` |
 | `round` | 圆角按钮 | `boolean` | `false` |
 | `block` | 块级按钮 | `boolean` | `false` |
 | `disabled` | 禁用状态 | `boolean` | `false` |
 | `loading` | 加载状态 | `boolean` | `false` |
+| `loading-text` | 加载状态下展示的文案 | `string` | - |
 
 ### Events
 

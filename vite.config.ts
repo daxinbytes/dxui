@@ -1,12 +1,19 @@
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 import dts from 'vite-plugin-dts'
 
 const root = import.meta.dirname
+const { version } = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf-8')) as {
+  version: string
+}
 
 // ESM 构建保留目录结构，保证 tree-shaking 与按需引入
 export default defineConfig({
+  define: {
+    __DXUI_VERSION__: JSON.stringify(version),
+  },
   plugins: [
     vue(),
     dts({

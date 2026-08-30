@@ -30,12 +30,29 @@
     background-color: var(--dx-bg-color-secondary);
   }
 
+  &--large {
+    padding: var(--dx-cell-large-padding, 13px 16px);
+    font-size: var(--dx-cell-large-font-size, var(--dx-font-size-lg));
+  }
+
   &--center {
     align-items: center;
   }
 
   &--link {
     cursor: pointer;
+  }
+
+  &--required::before {
+    padding-right: 2px;
+    font-size: 14px;
+    line-height: 24px;
+    color: var(--dx-cell-required-color, var(--dx-color-danger));
+    content: '*';
+  }
+
+  &--borderless::after {
+    display: none;
   }
 
   &:last-child::after {
@@ -79,12 +96,7 @@
 
   &__arrow {
     flex: none;
-    box-sizing: border-box;
-    width: 8px;
-    height: 8px;
-    margin-left: 8px;
-    border-top: 1.5px solid var(--dx-arrow-color, #c8c9cc);
-    border-right: 1.5px solid var(--dx-arrow-color, #c8c9cc);
-    transform: rotate(45deg);
+    font-size: 16px;
+    color: var(--dx-arrow-color, #c8c9cc);
   }
 }

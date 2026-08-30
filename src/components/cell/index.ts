@@ -6,4 +6,4 @@ export const Cell = withInstall(_Cell)
 
 export default Cell
 
-export type { CellEmits, CellProps } from './cell'
+export type { CellArrowDirection, CellEmits, CellProps, CellSize } from './cell'

@@ -6,4 +6,4 @@ export const Popup = withInstall(_Popup)
 
 export default Popup
 
-export type { PopupEmits, PopupPosition, PopupProps } from './popup'
+export type { PopupCloseAction, PopupEmits, PopupPosition, PopupProps } from './popup'

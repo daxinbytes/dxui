@@ -59,4 +59,58 @@ describe('Button', () => {
       ._context.components
     expect(components.DxButton).toBeTruthy()
   })
+
+  it('applies custom color as background with white text', () => {
+    const wrapper = mount(Button, { props: { color: '#f80' } })
+    expect(wrapper.attributes('style')).toContain('background: rgb(255, 136, 0)')
+    expect(wrapper.attributes('style')).toContain('color: rgb(255, 255, 255)')
+  })
+
+  it('applies gradient color', () => {
+    const wrapper = mount(Button, {
+      props: { color: 'linear-gradient(to right, #ff6034, #ee0a24)' },
+    })
+    expect(wrapper.attributes('style')).toContain(
+      'background: linear-gradient(to right, #ff6034, #ee0a24)',
+    )
+    expect(wrapper.classes()).toContain('dx-button--gradient')
+  })
+
+  it('applies custom color as text color when plain', () => {
+    const wrapper = mount(Button, { props: { color: '#f80', plain: true } })
+    expect(wrapper.attributes('style')).toContain('color: rgb(255, 136, 0)')
+    expect(wrapper.attributes('style')).toContain('background: transparent')
+  })
+
+  it('shows loading text while loading', () => {
+    const wrapper = mount(Button, {
+      props: { loading: true, loadingText: '加载中...' },
+      slots: { default: '提交' },
+    })
+    expect(wrapper.find('.dx-button__text').text()).toBe('加载中...')
+  })
+
+  it('renders left icon by default', () => {
+    const wrapper = mount(Button, { props: { icon: 'plus' } })
+    const children = wrapper.element.children
+    expect(children[0].classList.contains('dx-icon')).toBe(true)
+    expect(wrapper.findAll('.dx-icon')).toHaveLength(1)
+  })
+
+  it('renders right icon when iconPosition is right', () => {
+    const wrapper = mount(Button, { props: { icon: 'plus', iconPosition: 'right' } })
+    const children = wrapper.element.children
+    expect(children[children.length - 1].classList.contains('dx-icon')).toBe(true)
+  })
+
+  it('hides icon while loading', () => {
+    const wrapper = mount(Button, { props: { icon: 'plus', loading: true } })
+    expect(wrapper.findAll('.dx-icon')).toHaveLength(0)
+  })
+
+  it('renders as anchor with url when tag is a', () => {
+    const wrapper = mount(Button, { props: { tag: 'a', url: 'https://example.com' } })
+    expect(wrapper.element.tagName).toBe('A')
+    expect(wrapper.attributes('href')).toBe('https://example.com')
+  })
 })

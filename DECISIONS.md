@@ -142,11 +142,48 @@
 - **决策**：`teleport` prop **默认 undefined（不传送，原地渲染）**，传入后才 teleport；文档标注 SSR 场景保持默认。
 - **理由**：SSG 构建验证通过（Popup demo 在构建产物 HTML 中正常渲染）；与 Vant 行为一致（不传不传送）。
 
-## 三、遗留事项（建议下次会话处理）
+## 三、第二轮复查（对照 Vant 迭代）新增决策
 
-1. **CI**：GitHub Actions 三 job（lint / test+coverage / build）草稿未写（Phase 6 未完成项）。
+### 23. Icon 采用内置内联 SVG 而非 iconfont 字体
+
+- **背景**：Vant 用 iconfont 字体（数百个图标），Varlet 用 SVG。
+- **决策**：内置内联 SVG（stroke 风格，24x24 viewBox，currentColor 继承）。
+- **理由**：首批只需 14 个常用图标，内联 SVG 零请求、支持任意颜色与 CSS 字号缩放、不引入字体构建链路；后续扩图标集时再评估 iconfont 或 SVG 雪碧图。
+
+### 24. Button 不引入 vue-router 依赖做 `to` 跳转
+
+- **决策**：只实现 `tag="a"` + `url`（原生 href），不做 `to`（router push）。
+- **理由**：UI 库内硬依赖 vue-router 会让不用 router 的项目也背上依赖（Vant 通过可选 peer 处理）；a 标签 + SPA 场景用户可自行拦截 click。保持零运行时依赖。
+
+### 25. 组件间样式依赖在 build-styles 中用显式依赖表管理
+
+- **背景**：按需 style 入口最初只引自身 css，Popup 按需引入时缺失 Overlay/Icon 样式；且依赖路径生成第一次少了一级（`../` 应为 `../../`），bundler 报解析失败——这个 bug 只在真实 bundler 场景暴露，Node 校验发现不了（css import 本身就不能在 Node 执行）。
+- **决策**：`scripts/build-styles.mjs` 维护 `styleDeps` 依赖表（popup→overlay+icon、button/cell→icon），生成 style 入口时统一按 components 相对层级展开。
+- **理由**：依赖关系集中可见、新增组件时一目了然；教训是**按需引入的验证必须走一次真实 bundler 构建**，纯 Node 的模块解析校验覆盖不了 css 链路。
+
+### 26. 测试禁用 VTU 的 Transition stub
+
+- **现象**：popup 测试中 `@vue/test-utils` 默认把 Transition 替换为 `transition-stub`，lazyRender 的 v-if 与 v-show 的组合在 stub 下行为失真（内容不渲染/时序错乱），一度误判为组件 bug。
+- **决策**：popup 测试挂载时显式 `global: { stubs: { transition: false } }` 用真实 Transition；jsdom 不支持 CSS 过渡（transitionend 永不触发），因此**显示路径断言 isVisible，隐藏路径只断言事件**（leave 动画进行中 DOM 仍在）。
+- **理由**：真实 Transition 才能覆盖 v-show/v-if/teleport 组合的真实行为；对动画结束时机的断言在 jsdom 下没有意义。
+
+### 27. 模板里加 HTML 注释会把 SFC 变成多根组件
+
+- **现象**：在 Icon.vue 模板顶部加 `<!-- eslint-disable vue/no-v-html -->` 注释后，测试中组件根变成 fragment（注释节点 + svg），`wrapper.classes()` 返回空、`attributes('style')` 为 undefined，6 个测试连锁失败。
+- **决策**：把此类豁免注释移到 `eslint.config.js` 的 per-file 规则覆盖（`files: ['src/components/icon/**']` 关闭 `vue/no-v-html`）。
+- **理由**：Vue SFC 在 dev/test 编译下保留模板注释，注释节点参与渲染树；单根组件的模板顶部不要写注释，规则豁免放配置层。
+
+### 28. version 用 vite define 从 package.json 注入
+
+- **决策**：`vite.config.ts` / `vite.config.umd.ts` / `vitest.config.ts` / VitePress config 四处 define `__DXUI_VERSION__`，`src/index.ts` 引用之。
+- **理由**：消除 version 双份维护；VitePress 也必须注入（文档站直接引 src 源码），否则 `docs:build` 报 `__DXUI_VERSION__ is not defined`——这是本轮踩到的最后一个坑，四份配置的一致性由 REVIEW.md 记录。
+
+## 四、遗留事项（建议下次会话处理）
+
+1. **CI**：GitHub Actions 三 job（lint / test+coverage / build）草稿未写。
 2. **husky + lint-staged**：协作出现时再加。
 3. **Node 版本策略**：本机 Node 20.19.5 工具链已全兼容；接 CI 时建议直接 Node 22 LTS，并可将 jsdom 回升至 30+。
 4. **Vite 8 / tsdown 迁移评估**：等 rolldown 生态的 dts 插件稳定后一次性切换。
-5. **Icon 组件**：首批未做（涉及 SVG 图标体系选型：内置图标 vs iconfont vs 字体），是下一个最常用组件。
+5. **下一批组件**：Toast、Dialog、Field、Swipe、Tabbar（Toast/Dialog 依赖 Popup 的 before-close 与全局 z-index 机制，已就绪）。
 6. **未发布 npm**：发布需 daxin 确认（遵守全局指令，未做任何 commit/push/publish）。
+7. **全局类型声明实测**：`typings/global.d.ts` 已随包发布，需在真实使用项目里配置 `types: ["dxui/typings/global"]` 验证一次 Volar 提示效果。

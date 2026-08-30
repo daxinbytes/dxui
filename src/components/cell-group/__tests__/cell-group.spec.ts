@@ -26,4 +26,28 @@ describe('CellGroup', () => {
     })
     expect(wrapper.findAll('.dx-cell')).toHaveLength(2)
   })
+
+  it('border=false hides separators of child cells', () => {
+    const wrapper = mount(CellGroup, {
+      props: { border: false },
+      slots: { default: () => h(Cell, { title: 'A' }) },
+    })
+    expect(wrapper.find('.dx-cell').classes()).toContain('dx-cell--borderless')
+  })
+
+  it('border=true keeps separators of child cells', () => {
+    const wrapper = mount(CellGroup, {
+      props: { border: true },
+      slots: { default: () => h(Cell, { title: 'A' }) },
+    })
+    expect(wrapper.find('.dx-cell').classes()).not.toContain('dx-cell--borderless')
+  })
+
+  it('cell border prop overrides group setting', () => {
+    const wrapper = mount(CellGroup, {
+      props: { border: false },
+      slots: { default: () => h(Cell, { title: 'A', border: true }) },
+    })
+    expect(wrapper.find('.dx-cell').classes()).not.toContain('dx-cell--borderless')
+  })
 })

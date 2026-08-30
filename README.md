@@ -9,8 +9,10 @@
 - 🧩 **Vue 3 驱动**：基于 Composition API 与 `<script setup>`，完整 TypeScript 类型
 - 📦 **按需引入**：ESM 产物保留目录结构，原生 tree-shaking；提供 `DxuiResolver` 配合 unplugin-vue-components 自动按需引入（含样式）
 - 🎨 **主题定制**：样式基于 CSS 变量（`--dx-*`），覆盖变量即可定制
-- 📱 **移动端优先**：BEM 命名 + 移动端友好的布局
+- 📱 **移动端优先**：BEM 命名 + 移动端友好的布局，弹层内置全局层叠与锁滚动管理
 - 🧪 **质量保障**：Vitest 单元测试 + vue-tsc 类型检查 + ESLint
+
+当前组件：Button、Cell / CellGroup、Icon、Overlay、Popup（持续扩充中）。
 
 ## 安装
 
@@ -93,6 +95,7 @@ scripts/           # 构建辅助脚本（组件级样式编译）
 
 - [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md)：技术选型、调研结论与实施步骤
 - [DECISIONS.md](./DECISIONS.md)：执行过程中的问题与决策记录
+- [REVIEW.md](./REVIEW.md)：对照 Vant 的复盘与迭代记录
 
 ## License
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { icons } from '../../icon'
 import { Cell } from '../index'
 
 describe('Cell', () => {
@@ -38,5 +39,28 @@ describe('Cell', () => {
   it('applies center modifier', () => {
     const wrapper = mount(Cell, { props: { title: '标题', center: true } })
     expect(wrapper.classes()).toContain('dx-cell--center')
+  })
+
+  it('applies large size modifier', () => {
+    const wrapper = mount(Cell, { props: { title: '标题', size: 'large' } })
+    expect(wrapper.classes()).toContain('dx-cell--large')
+  })
+
+  it('shows required star', () => {
+    const wrapper = mount(Cell, { props: { title: '标题', required: true } })
+    expect(wrapper.classes()).toContain('dx-cell--required')
+  })
+
+  it('respects border=false on the cell itself', () => {
+    const wrapper = mount(Cell, { props: { title: '标题', border: false } })
+    expect(wrapper.classes()).toContain('dx-cell--borderless')
+  })
+
+  it('renders directional arrow when arrowDirection is set', () => {
+    const wrapper = mount(Cell, { props: { title: '标题', isLink: true, arrowDirection: 'up' } })
+    const arrow = wrapper.find('.dx-cell__arrow')
+    expect(arrow.exists()).toBe(true)
+    // arrow-up 图标的 path 与右箭头不同，验证方向切换生效
+    expect(arrow.html()).toContain(icons['arrow-up'].replace(/\/>/, ''))
   })
 })

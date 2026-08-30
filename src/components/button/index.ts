@@ -8,8 +8,10 @@ export default Button
 
 export type {
   ButtonEmits,
+  ButtonIconPosition,
   ButtonNativeType,
   ButtonProps,
   ButtonSize,
+  ButtonTag,
   ButtonType,
 } from './button'

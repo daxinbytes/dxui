@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, inject, unref } from 'vue'
 import { createNamespace } from '../../utils/create'
+import { Icon } from '../icon'
 import { cellEmits, cellProps } from './cell'
 
 defineOptions({ name: 'DxCell' })
@@ -9,7 +10,23 @@ const props = defineProps(cellProps)
 const emit = defineEmits(cellEmits)
 const { bem } = createNamespace('cell')
 
-const classes = computed(() => bem('', { center: props.center, link: props.isLink }))
+// CellGroup 下发的 border 配置；脱离分组时默认显示分隔线
+const group = inject<{ border: boolean } | null>('dxCellGroup', null)
+
+const arrowName = computed(() =>
+  props.arrowDirection === 'right' ? 'arrow' : `arrow-${props.arrowDirection}`,
+)
+
+const classes = computed(() =>
+  bem('', {
+    large: props.size === 'large',
+    center: props.center,
+    link: props.isLink,
+    required: props.required,
+    // 未显式设置 border 时跟随分组，分组默认开启分隔线
+    borderless: (props.border ?? unref(group?.border) ?? true) === false,
+  }),
+)
 
 const onClick = (event: MouseEvent) => {
   emit('click', event)
@@ -31,7 +48,7 @@ const onClick = (event: MouseEvent) => {
       </div>
     </div>
     <slot name="right-icon">
-      <span v-if="isLink" :class="bem('arrow')" />
+      <Icon v-if="isLink" :name="arrowName" :class="bem('arrow')" />
     </slot>
   </div>
 </template>

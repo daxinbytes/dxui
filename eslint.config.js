@@ -23,6 +23,13 @@ export default tseslint.config(
     },
   },
   {
+    // Icon 组件的 v-html 内容来自内置 icons 常量，无用户输入
+    files: ['src/components/icon/**'],
+    rules: {
+      'vue/no-v-html': 'off',
+    },
+  },
+  {
     rules: {
       // TS 项目中 no-undef 交由 TypeScript 检查（否则 DOM 等全局类型会误报）
       'no-undef': 'off',

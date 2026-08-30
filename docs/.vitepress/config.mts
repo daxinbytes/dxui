@@ -1,4 +1,11 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { defineConfig } from 'vitepress'
+
+const root = resolve(import.meta.dirname, '..', '..')
+const { version } = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf-8')) as {
+  version: string
+}
 
 // https://vitepress.dev/zh/reference/site-config
 export default defineConfig({
@@ -6,6 +13,10 @@ export default defineConfig({
   title: 'dxui',
   description: '一个轻量的移动端 Vue 3 组件库',
   vite: {
+    define: {
+      // 文档站直接引用 src 源码，需与库构建一致地注入版本号
+      __DXUI_VERSION__: JSON.stringify(version),
+    },
     css: {
       preprocessorOptions: {
         scss: {
@@ -36,6 +47,7 @@ export default defineConfig({
           items: [
             { text: 'Button 按钮', link: '/components/button' },
             { text: 'Cell 单元格', link: '/components/cell' },
+            { text: 'Icon 图标', link: '/components/icon' },
             { text: 'Popup 弹出层', link: '/components/popup' },
           ],
         },

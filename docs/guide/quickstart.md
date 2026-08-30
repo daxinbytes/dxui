@@ -29,7 +29,26 @@ app.use(DxUI)
 
 ### 按需引入
 
-dxui 的 ESM 产物保留目录结构，原生支持 tree-shaking。组件级样式与按需引入 Resolver 在规划中（见 `IMPLEMENTATION_PLAN.md` Phase 5），当前推荐全量引入。
+配合 [unplugin-vue-components](https://github.com/unplugin/unplugin-vue-components) 自动导入组件与样式：
+
+```ts
+// vite.config.ts
+import Components from 'unplugin-vue-components/vite'
+import { DxuiResolver } from 'dxui/resolvers'
+
+export default {
+  plugins: [Components({ resolvers: [DxuiResolver()] })],
+}
+```
+
+模板中直接使用 `<dx-button />`、`<dx-cell />` 等组件即可，组件与样式自动按需引入，未使用的组件样式会被 tree-shaking 移除。
+
+也可以手动按需引入：
+
+```ts
+import { Button } from 'dxui/es/components/button'
+import 'dxui/es/components/button/style' // 含公共变量与组件样式（及其依赖组件样式）
+```
 
 ## 使用
 
