@@ -93,6 +93,7 @@ scripts/           # 构建辅助脚本（组件级样式编译）
 
 ## 工程方案与决策记录
 
+- [COMPARISON.md](./COMPARISON.md)：参考组件库横向对比与 dxui 技术选型说明
 - [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md)：技术选型、调研结论与实施步骤
 - [DECISIONS.md](./DECISIONS.md)：执行过程中的问题与决策记录
 - [REVIEW.md](./REVIEW.md)：对照 Vant 的复盘与迭代记录
